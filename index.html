@@ -1,0 +1,1441 @@
+<!doctype html>
+<html lang="pt" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TouShorts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"
+    />
+
+    <style>
+      :root {
+        --accent: #e83a59;
+        --accent-dim: rgba(232, 58, 89, 0.12);
+        --accent-hover: #c92d47;
+
+        /* Light */
+        --bg: #f5f3ef;
+        --bg2: #edeae4;
+        --bg3: #e3dfd8;
+        --surface: #ffffff;
+        --surface2: #f9f7f4;
+        --border: rgba(0, 0, 0, 0.08);
+        --border2: rgba(0, 0, 0, 0.14);
+        --text: #1a1814;
+        --text2: #5a5650;
+        --text3: #9a9590;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.05);
+        --shadow-lg:
+          0 12px 40px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06);
+      }
+
+      [data-theme='dark'] {
+        --bg: #0e0d0c;
+        --bg2: #161513;
+        --bg3: #1e1c1a;
+        --surface: #1a1815;
+        --surface2: #221f1c;
+        --border: rgba(255, 255, 255, 0.07);
+        --border2: rgba(255, 255, 255, 0.12);
+        --text: #f0ece5;
+        --text2: #9a948c;
+        --text3: #5a5650;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.2);
+        --shadow-lg:
+          0 16px 48px rgba(0, 0, 0, 0.5), 0 4px 16px rgba(0, 0, 0, 0.3);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: 'Geist', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        transition:
+          background 0.3s,
+          color 0.3s;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ─── SCROLLBAR ─── */
+      ::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border2);
+        border-radius: 99px;
+      }
+
+      /* ─── HEADER ─── */
+      .header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        padding: 0 20px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        gap: 16px;
+        transition: background 0.3s;
+      }
+
+      .logo {
+        display: flex;
+        align-items: baseline;
+        gap: 2px;
+        text-decoration: none;
+        flex-shrink: 0;
+      }
+      .logo-tou {
+        font-family: 'Geist', sans-serif;
+        font-weight: 600;
+        font-size: 1.15rem;
+        color: var(--text);
+        letter-spacing: -0.03em;
+      }
+      .logo-shorts {
+        font-family: 'Instrument Serif', serif;
+        font-style: italic;
+        font-size: 1.2rem;
+        color: var(--accent);
+        letter-spacing: -0.01em;
+      }
+
+      .header-search {
+        flex: 1;
+        max-width: 420px;
+        position: relative;
+        margin: 0 auto;
+      }
+      .header-search i {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 16px;
+        color: var(--text3);
+        pointer-events: none;
+      }
+      .header-search input {
+        width: 100%;
+        height: 38px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        color: var(--text);
+        font-family: 'Geist', sans-serif;
+        font-size: 0.875rem;
+        font-weight: 400;
+        padding: 0 40px 0 38px;
+        outline: none;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .header-search input::placeholder {
+        color: var(--text3);
+      }
+      .header-search input:focus {
+        border-color: var(--accent);
+        background: var(--surface);
+      }
+      .search-clear {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: var(--text3);
+        cursor: pointer;
+        padding: 2px;
+        display: none;
+        font-size: 14px;
+        line-height: 1;
+      }
+      .search-clear.visible {
+        display: flex;
+        align-items: center;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .btn-icon {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        color: var(--text2);
+        cursor: pointer;
+        font-size: 18px;
+        transition: all 0.18s;
+        position: relative;
+      }
+      .btn-icon:hover {
+        background: var(--surface);
+        border-color: var(--border2);
+        color: var(--text);
+      }
+      .btn-icon.active {
+        background: var(--accent-dim);
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .liked-badge {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        width: 16px;
+        height: 16px;
+        background: var(--accent);
+        border-radius: 99px;
+        font-size: 0.6rem;
+        font-weight: 600;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        display: none;
+      }
+      .liked-badge.show {
+        display: flex;
+      }
+
+      /* ─── API BAR ─── */
+      .api-bar {
+        background: var(--surface2);
+        border-bottom: 1px solid var(--border);
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.8rem;
+        color: var(--text2);
+        transition: all 0.3s;
+      }
+      .api-bar.hidden {
+        display: none;
+      }
+      .api-bar i {
+        color: var(--accent);
+        font-size: 16px;
+        flex-shrink: 0;
+      }
+      .api-bar input {
+        flex: 1;
+        max-width: 360px;
+        height: 32px;
+        background: var(--surface);
+        border: 1px solid var(--border2);
+        border-radius: 7px;
+        color: var(--text);
+        font-family: 'Geist', sans-serif;
+        font-size: 0.8rem;
+        padding: 0 10px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .api-bar input:focus {
+        border-color: var(--accent);
+      }
+      .api-bar input::placeholder {
+        color: var(--text3);
+      }
+      .api-save {
+        height: 32px;
+        padding: 0 14px;
+        background: var(--accent);
+        border: none;
+        border-radius: 7px;
+        color: #fff;
+        font-family: 'Geist', sans-serif;
+        font-weight: 500;
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: background 0.18s;
+        white-space: nowrap;
+      }
+      .api-save:hover {
+        background: var(--accent-hover);
+      }
+      .api-bar .api-hint {
+        color: var(--text3);
+        font-size: 0.75rem;
+      }
+      .api-bar .api-hint a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      .api-bar .api-status {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.78rem;
+        color: var(--text2);
+      }
+      .api-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 99px;
+        background: #22c55e;
+        box-shadow: 0 0 6px rgba(34, 197, 94, 0.5);
+      }
+
+      /* ─── FILTER BAR ─── */
+      .filter-bar {
+        padding: 12px 20px 0;
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .filter-bar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 13px;
+        border-radius: 99px;
+        border: 1px solid var(--border);
+        background: var(--surface2);
+        color: var(--text2);
+        font-family: 'Geist', sans-serif;
+        font-size: 0.78rem;
+        font-weight: 400;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.18s;
+        flex-shrink: 0;
+        user-select: none;
+      }
+      .chip i {
+        font-size: 14px;
+      }
+      .chip:hover {
+        border-color: var(--accent);
+        color: var(--text);
+        background: var(--surface);
+      }
+      .chip.active {
+        background: var(--accent-dim);
+        border-color: var(--accent);
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      /* ─── MAIN CONTENT ─── */
+      .main {
+        padding: 18px 20px 80px;
+      }
+
+      /* ─── SECTION HEADER ─── */
+      .section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+      .section-title {
+        font-family: 'Instrument Serif', serif;
+        font-size: 1.1rem;
+        font-style: italic;
+        color: var(--text2);
+      }
+      .result-count {
+        font-size: 0.75rem;
+        color: var(--text3);
+        font-weight: 400;
+      }
+
+      /* ─── GRID ─── */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 12px;
+      }
+
+      /* ─── CARD ─── */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        cursor: pointer;
+        transition:
+          transform 0.22s cubic-bezier(0.34, 1.4, 0.64, 1),
+          border-color 0.2s,
+          box-shadow 0.22s;
+        animation: cardIn 0.38s ease both;
+        position: relative;
+      }
+      .card:hover {
+        transform: translateY(-4px) scale(1.015);
+        border-color: var(--border2);
+        box-shadow: var(--shadow-lg);
+      }
+
+      @keyframes cardIn {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .card-thumb {
+        position: relative;
+        aspect-ratio: 9/16;
+        background: var(--bg3);
+        overflow: hidden;
+      }
+      .card-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+        display: block;
+      }
+      .card:hover .card-thumb img {
+        transform: scale(1.06);
+      }
+
+      .card-play {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.22);
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .card:hover .card-play {
+        opacity: 1;
+      }
+      .play-circle {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.95);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      }
+      .play-circle i {
+        font-size: 20px;
+        color: #0e0d0c;
+        margin-left: 2px;
+      }
+
+      .short-badge {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        background: var(--accent);
+        color: #fff;
+        font-family: 'Geist', sans-serif;
+        font-size: 0.6rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        padding: 3px 7px;
+        border-radius: 5px;
+        text-transform: uppercase;
+      }
+
+      .card-body {
+        padding: 10px 12px 12px;
+      }
+      .card-title {
+        font-size: 0.8rem;
+        font-weight: 400;
+        line-height: 1.4;
+        color: var(--text);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin-bottom: 8px;
+      }
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .card-channel {
+        font-size: 0.7rem;
+        color: var(--text3);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        flex: 1;
+      }
+      .like-btn {
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        color: var(--text3);
+        cursor: pointer;
+        font-size: 15px;
+        transition: all 0.18s;
+        flex-shrink: 0;
+      }
+      .like-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: var(--accent-dim);
+      }
+      .like-btn.liked {
+        background: var(--accent-dim);
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      /* ─── STATES ─── */
+      .state-box {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 72px 24px;
+        text-align: center;
+        gap: 14px;
+      }
+      .state-box .state-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: var(--text3);
+        margin-bottom: 4px;
+      }
+      .state-box h3 {
+        font-family: 'Instrument Serif', serif;
+        font-size: 1.2rem;
+        font-weight: 400;
+        color: var(--text);
+      }
+      .state-box p {
+        font-size: 0.82rem;
+        color: var(--text2);
+        line-height: 1.6;
+        max-width: 320px;
+      }
+      .state-box .state-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.8rem;
+        color: var(--accent);
+        text-decoration: none;
+        padding: 7px 14px;
+        border: 1px solid var(--accent);
+        border-radius: 8px;
+        margin-top: 4px;
+        transition: background 0.18s;
+      }
+      .state-box .state-link:hover {
+        background: var(--accent-dim);
+      }
+
+      /* ─── LOADING ─── */
+      .loading-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 12px;
+      }
+      .skeleton-card {
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        animation: pulse 1.6s ease-in-out infinite;
+      }
+      .skeleton-thumb {
+        aspect-ratio: 9/16;
+        background: var(--bg3);
+      }
+      .skeleton-body {
+        padding: 10px 12px 12px;
+      }
+      .skeleton-line {
+        height: 10px;
+        border-radius: 5px;
+        background: var(--bg3);
+        margin-bottom: 8px;
+      }
+      .skeleton-line.w80 {
+        width: 80%;
+      }
+      .skeleton-line.w55 {
+        width: 55%;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.55;
+        }
+      }
+
+      /* ─── VIDEO MODAL ─── */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.88);
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.22s;
+      }
+      .modal-overlay.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      .modal-card {
+        background: var(--surface);
+        border: 1px solid var(--border2);
+        border-radius: 18px;
+        overflow: hidden;
+        width: 100%;
+        max-width: 380px;
+        transform: translateY(20px) scale(0.97);
+        transition: transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1);
+        box-shadow: var(--shadow-lg);
+      }
+      .modal-overlay.open .modal-card {
+        transform: none;
+      }
+
+      .modal-video {
+        aspect-ratio: 9/16;
+        background: #000;
+        position: relative;
+      }
+      .modal-video iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+        display: block;
+      }
+
+      .modal-footer {
+        padding: 14px 16px;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .modal-title {
+        flex: 1;
+        font-size: 0.84rem;
+        font-weight: 400;
+        line-height: 1.45;
+        color: var(--text);
+      }
+      .modal-close {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text2);
+        cursor: pointer;
+        font-size: 16px;
+        flex-shrink: 0;
+        transition: all 0.18s;
+      }
+      .modal-close:hover {
+        background: var(--bg3);
+        color: var(--text);
+      }
+
+      /* ─── TOAST ─── */
+      .toast {
+        position: fixed;
+        bottom: 28px;
+        left: 50%;
+        transform: translateX(-50%) translateY(80px);
+        background: var(--surface);
+        border: 1px solid var(--border2);
+        border-radius: 10px;
+        padding: 10px 18px;
+        font-size: 0.82rem;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: var(--shadow-lg);
+        z-index: 300;
+        transition: transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+        white-space: nowrap;
+      }
+      .toast.show {
+        transform: translateX(-50%) translateY(0);
+      }
+      .toast i {
+        font-size: 16px;
+      }
+      .toast.success i {
+        color: #22c55e;
+      }
+      .toast.error i {
+        color: var(--accent);
+      }
+
+      /* ─── SCROLL TO TOP ─── */
+      .scroll-top {
+        position: fixed;
+        bottom: 28px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--surface);
+        border: 1px solid var(--border2);
+        border-radius: 10px;
+        color: var(--text2);
+        cursor: pointer;
+        font-size: 18px;
+        box-shadow: var(--shadow);
+        z-index: 50;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 0.25s;
+        pointer-events: none;
+      }
+      .scroll-top.visible {
+        opacity: 1;
+        transform: none;
+        pointer-events: all;
+      }
+      .scroll-top:hover {
+        background: var(--surface2);
+        color: var(--text);
+      }
+
+      /* ─── RESPONSIVE ─── */
+      @media (max-width: 640px) {
+        .header {
+          padding: 0 14px;
+          gap: 10px;
+        }
+        .header-search {
+          max-width: none;
+        }
+        .api-bar {
+          padding: 10px 14px;
+          flex-wrap: wrap;
+        }
+        .api-hint {
+          display: none;
+        }
+        .filter-bar {
+          padding: 12px 14px 0;
+        }
+        .main {
+          padding: 14px 14px 80px;
+        }
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+        }
+        .loading-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+        }
+      }
+
+      @media (min-width: 1200px) {
+        .grid {
+          grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+        }
+      }
+
+      @media (max-width: 400px) {
+        .logo-tou,
+        .logo-shorts {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ─── HEADER ─── -->
+    <header class="header">
+      <a class="logo" href="#">
+        <span class="logo-tou">Tou</span><span class="logo-shorts">Shorts</span>
+      </a>
+
+      <div class="header-search">
+        <i class="ti ti-search"></i>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Pesquisar shorts…"
+          autocomplete="off"
+        />
+        <button
+          class="search-clear"
+          id="searchClear"
+          aria-label="Limpar pesquisa"
+        >
+          <i class="ti ti-x"></i>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <button
+          class="btn-icon"
+          id="likedBtn"
+          title="Curtidos"
+          aria-label="Ver curtidos"
+        >
+          <i class="ti ti-heart"></i>
+          <span class="liked-badge" id="likedBadge">0</span>
+        </button>
+        <button
+          class="btn-icon"
+          id="apiBtn"
+          title="Configurar API Key"
+          aria-label="API Key"
+        >
+          <i class="ti ti-key"></i>
+        </button>
+        <button
+          class="btn-icon"
+          id="themeBtn"
+          title="Alternar tema"
+          aria-label="Alternar modo claro/escuro"
+        >
+          <i class="ti ti-moon" id="themeIcon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- ─── API BAR ─── -->
+    <div class="api-bar" id="apiBar">
+      <i class="ti ti-brand-youtube"></i>
+      <span style="font-size: 0.8rem; white-space: nowrap"
+        >YouTube API Key</span
+      >
+      <input
+        id="apiInput"
+        type="password"
+        placeholder="AIzaSy…"
+        autocomplete="off"
+      />
+      <button class="api-save" id="apiSave">
+        <i class="ti ti-check" style="font-size: 13px; margin-right: 4px"></i
+        >Guardar
+      </button>
+      <span class="api-hint">
+        Obtém uma key gratuita em
+        <a href="https://console.cloud.google.com" target="_blank"
+          >Google Cloud Console</a
+        >
+      </span>
+    </div>
+
+    <!-- ─── FILTER BAR ─── -->
+    <div class="filter-bar" id="filterBar">
+      <button class="chip active" data-q="shorts trending">
+        <i class="ti ti-flame"></i>Em alta
+      </button>
+      <button class="chip" data-q="funny shorts">
+        <i class="ti ti-mood-happy"></i>Humor
+      </button>
+      <button class="chip" data-q="dance shorts">
+        <i class="ti ti-music"></i>Dança
+      </button>
+      <button class="chip" data-q="gaming shorts">
+        <i class="ti ti-device-gamepad-2"></i>Gaming
+      </button>
+      <button class="chip" data-q="food recipe shorts">
+        <i class="ti ti-chef-hat"></i>Comida
+      </button>
+      <button class="chip" data-q="football sports shorts">
+        <i class="ti ti-ball-football"></i>Desporto
+      </button>
+      <button class="chip" data-q="music video shorts">
+        <i class="ti ti-headphones"></i>Música
+      </button>
+      <button class="chip" data-q="cute animals shorts">
+        <i class="ti ti-paw"></i>Animais
+      </button>
+      <button class="chip" data-q="travel shorts">
+        <i class="ti ti-map-pin"></i>Viagens
+      </button>
+      <button class="chip" data-q="fitness workout shorts">
+        <i class="ti ti-run"></i>Fitness
+      </button>
+    </div>
+
+    <!-- ─── MAIN ─── -->
+    <main class="main">
+      <div class="section-header">
+        <span class="section-title" id="sectionTitle">Em alta</span>
+        <span class="result-count" id="resultCount"></span>
+      </div>
+      <div id="gridContainer"></div>
+    </main>
+
+    <!-- ─── VIDEO MODAL ─── -->
+    <div
+      class="modal-overlay"
+      id="modalOverlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Reproduzir vídeo"
+    >
+      <div class="modal-card">
+        <div class="modal-video" id="modalVideo"></div>
+        <div class="modal-footer">
+          <p class="modal-title" id="modalTitle"></p>
+          <button class="modal-close" id="modalClose" aria-label="Fechar vídeo">
+            <i class="ti ti-x"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TOAST ─── -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <i class="ti ti-check" id="toastIcon"></i>
+      <span id="toastMsg"></span>
+    </div>
+
+    <!-- ─── SCROLL TOP ─── -->
+    <button class="scroll-top" id="scrollTop" aria-label="Voltar ao topo">
+      <i class="ti ti-arrow-up"></i>
+    </button>
+
+    <script>
+      /* ══════════════════════════════════════════
+   STATE
+══════════════════════════════════════════ */
+      const API_KEY_STORAGE = 'ts_apikey_v2';
+      const LIKED_STORAGE = 'ts_liked_v2';
+      const THEME_STORAGE = 'ts_theme_v2';
+
+      let apiKey =
+        localStorage.getItem(API_KEY_STORAGE) ||
+        'AIzaSyAlodNhxHVgzJueSfSWxTCuQLvSW_QiW-E';
+      let liked = JSON.parse(localStorage.getItem(LIKED_STORAGE) || '[]');
+      let allVideos = [];
+      let showLiked = false;
+      let activeQuery = 'shorts trending';
+      let activeLabel = 'Em alta';
+
+      /* ══════════════════════════════════════════
+   THEME
+══════════════════════════════════════════ */
+      function applyTheme(t) {
+        document.documentElement.setAttribute('data-theme', t);
+        document.getElementById('themeIcon').className =
+          t === 'dark' ? 'ti ti-sun' : 'ti ti-moon';
+        localStorage.setItem(THEME_STORAGE, t);
+      }
+      const savedTheme = localStorage.getItem(THEME_STORAGE) || 'dark';
+      applyTheme(savedTheme);
+
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+      });
+
+      /* ══════════════════════════════════════════
+   API BAR
+══════════════════════════════════════════ */
+      const apiBar = document.getElementById('apiBar');
+      const apiInput = document.getElementById('apiInput');
+
+      function updateApiBar() {
+        if (apiKey) {
+          apiBar.innerHTML = `
+      <div class="api-status">
+        <span class="api-dot"></span>
+        <span>API Key configurada</span>
+      </div>
+      <button class="api-save" id="apiChangeBtn" style="margin-left:8px; background:var(--surface2); color:var(--text2); border:1px solid var(--border);">
+        <i class="ti ti-edit" style="font-size:13px; margin-right:4px"></i>Alterar
+      </button>`;
+          document
+            .getElementById('apiChangeBtn')
+            .addEventListener('click', () => {
+              apiKey = '';
+              localStorage.removeItem(API_KEY_STORAGE);
+              rebuildApiBar();
+            });
+        }
+      }
+
+      function rebuildApiBar() {
+        apiBar.innerHTML = `
+    <i class="ti ti-brand-youtube"></i>
+    <span style="font-size:0.8rem;white-space:nowrap">YouTube API Key</span>
+    <input id="apiInput" type="password" placeholder="AIzaSy…" autocomplete="off">
+    <button class="api-save" id="apiSave">
+      <i class="ti ti-check" style="font-size:13px;margin-right:4px"></i>Guardar
+    </button>
+    <span class="api-hint">
+      Obtém uma key em <a href="https://console.cloud.google.com" target="_blank">Google Cloud Console</a>
+    </span>`;
+        document.getElementById('apiSave').addEventListener('click', saveKey);
+        document.getElementById('apiInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') saveKey();
+        });
+      }
+
+      function saveKey() {
+        const val = document.getElementById('apiInput')?.value.trim();
+        if (!val) return;
+        apiKey = val;
+        localStorage.setItem(API_KEY_STORAGE, val);
+        updateApiBar();
+        loadVideos(activeQuery, activeLabel);
+        showToast('API Key guardada', 'success');
+      }
+
+      document.getElementById('apiSave')?.addEventListener('click', saveKey);
+      document.getElementById('apiInput')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') saveKey();
+      });
+      document.getElementById('apiBtn').addEventListener('click', () => {
+        apiBar.classList.toggle('hidden');
+      });
+
+      if (apiKey) updateApiBar();
+
+      /* ══════════════════════════════════════════
+   SEARCH
+══════════════════════════════════════════ */
+      const searchInput = document.getElementById('searchInput');
+      const searchClear = document.getElementById('searchClear');
+
+      searchInput.addEventListener('input', () => {
+        searchClear.classList.toggle('visible', searchInput.value.length > 0);
+      });
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        searchClear.classList.remove('visible');
+        searchInput.focus();
+      });
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        const q = searchInput.value.trim();
+        if (!q) return;
+        deactivateChips();
+        showLiked = false;
+        document.getElementById('likedBtn').classList.remove('active');
+        activeLabel = `"${q}"`;
+        loadVideos(q + ' shorts', activeLabel);
+      });
+
+      /* ══════════════════════════════════════════
+   FILTER CHIPS
+══════════════════════════════════════════ */
+      function deactivateChips() {
+        document
+          .querySelectorAll('#filterBar .chip')
+          .forEach((c) => c.classList.remove('active'));
+      }
+
+      document.getElementById('filterBar').addEventListener('click', (e) => {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        deactivateChips();
+        chip.classList.add('active');
+        searchInput.value = '';
+        searchClear.classList.remove('visible');
+        showLiked = false;
+        document.getElementById('likedBtn').classList.remove('active');
+        activeQuery = chip.dataset.q;
+        activeLabel =
+          chip.querySelector('i').nextSibling?.textContent?.trim() ||
+          chip.textContent.trim();
+        loadVideos(activeQuery, activeLabel);
+      });
+
+      /* ══════════════════════════════════════════
+   LIKED TOGGLE
+══════════════════════════════════════════ */
+      document.getElementById('likedBtn').addEventListener('click', () => {
+        showLiked = !showLiked;
+        document
+          .getElementById('likedBtn')
+          .classList.toggle('active', showLiked);
+        deactivateChips();
+        if (showLiked) {
+          renderGrid(
+            allVideos.filter((v) => liked.includes(v.id)),
+            'Curtidos',
+          );
+        } else {
+          renderGrid(allVideos, activeLabel);
+        }
+      });
+
+      function updateLikedBadge() {
+        const badge = document.getElementById('likedBadge');
+        if (liked.length > 0) {
+          badge.textContent = liked.length > 99 ? '99+' : liked.length;
+          badge.classList.add('show');
+        } else {
+          badge.classList.remove('show');
+        }
+      }
+      updateLikedBadge();
+
+      /* ══════════════════════════════════════════
+   FETCH
+══════════════════════════════════════════ */
+      async function loadVideos(query, label) {
+        if (!apiKey) {
+          showState('key', label);
+          return;
+        }
+        activeQuery = query;
+        activeLabel = label;
+        showSkeletons();
+        document.getElementById('sectionTitle').textContent = label;
+        document.getElementById('resultCount').textContent = '';
+
+        const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&q=${encodeURIComponent(query)}&type=video&videoDuration=short&maxResults=24&key=${apiKey}`;
+
+        try {
+          const res = await fetch(url);
+          const data = await res.json();
+
+          if (data.error) {
+            showState(
+              'error',
+              label,
+              data.error.message || 'Erro da API YouTube',
+            );
+            return;
+          }
+
+          allVideos = (data.items || [])
+            .filter((i) => i.id?.videoId)
+            .map((i) => ({
+              id: i.id.videoId,
+              title: i.snippet.title,
+              channel: i.snippet.channelTitle,
+              thumb:
+                i.snippet.thumbnails?.high?.url ||
+                i.snippet.thumbnails?.medium?.url ||
+                i.snippet.thumbnails?.default?.url ||
+                '',
+            }));
+
+          renderGrid(allVideos, label);
+        } catch (err) {
+          showState(
+            'error',
+            label,
+            'Erro de rede. Aloja o ficheiro num servidor para contornar o CORS.',
+          );
+        }
+      }
+
+      /* ══════════════════════════════════════════
+   RENDER
+══════════════════════════════════════════ */
+      function renderGrid(videos, label) {
+        const container = document.getElementById('gridContainer');
+        const titleEl = document.getElementById('sectionTitle');
+        const countEl = document.getElementById('resultCount');
+
+        titleEl.textContent = label || activeLabel;
+
+        if (!videos.length) {
+          countEl.textContent = '';
+          container.innerHTML = `
+      <div class="grid">
+        <div class="state-box">
+          <div class="state-icon"><i class="ti ti-${showLiked ? 'heart' : 'video-off'}"></i></div>
+          <h3>${showLiked ? 'Nenhum vídeo curtido' : 'Sem resultados'}</h3>
+          <p>${showLiked ? 'Curte alguns vídeos primeiro — o coração aparece em cada card.' : 'Tenta outra pesquisa ou categoria.'}</p>
+        </div>
+      </div>`;
+          return;
+        }
+
+        countEl.textContent = `${videos.length} shorts`;
+
+        container.innerHTML = `<div class="grid">${videos
+          .map(
+            (v, i) => `
+      <article class="card" style="animation-delay:${(i % 12) * 0.035}s"
+               data-id="${esc(v.id)}" data-title="${esc(v.title)}"
+               tabindex="0" role="button" aria-label="Reproduzir ${esc(v.title)}">
+        <div class="card-thumb">
+          <img src="${esc(v.thumb)}" alt="" loading="lazy"
+               onerror="this.style.opacity=0">
+          <div class="short-badge">Short</div>
+          <div class="card-play">
+            <div class="play-circle"><i class="ti ti-player-play"></i></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-title">${esc(v.title)}</p>
+          <div class="card-footer">
+            <span class="card-channel">${esc(v.channel)}</span>
+            <button class="like-btn ${liked.includes(v.id) ? 'liked' : ''}"
+                    data-lid="${esc(v.id)}"
+                    aria-label="${liked.includes(v.id) ? 'Remover curtida' : 'Curtir'}"
+                    title="${liked.includes(v.id) ? 'Remover curtida' : 'Curtir'}">
+              <i class="ti ti-heart"></i>
+            </button>
+          </div>
+        </div>
+      </article>`,
+          )
+          .join('')}</div>`;
+      }
+
+      function showSkeletons() {
+        const n = 12;
+        document.getElementById('gridContainer').innerHTML = `
+    <div class="loading-grid">${Array.from(
+      { length: n },
+      () => `
+      <div class="skeleton-card">
+        <div class="skeleton-thumb"></div>
+        <div class="skeleton-body">
+          <div class="skeleton-line w80"></div>
+          <div class="skeleton-line w55"></div>
+        </div>
+      </div>`,
+    ).join('')}
+    </div>`;
+      }
+
+      function showState(type, label, msg = '') {
+        document.getElementById('sectionTitle').textContent =
+          label || activeLabel;
+        document.getElementById('resultCount').textContent = '';
+        const icons = { key: 'key', error: 'alert-circle' };
+        const titles = { key: 'API Key necessária', error: 'Algo correu mal' };
+        const msgs = {
+          key: 'Clica no ícone <i class="ti ti-key" style="font-size:13px"></i> para inserir a tua YouTube Data API v3 Key gratuita.',
+          error: msg || 'Ocorreu um erro inesperado.',
+        };
+        document.getElementById('gridContainer').innerHTML = `
+    <div class="grid">
+      <div class="state-box">
+        <div class="state-icon"><i class="ti ti-${icons[type]}"></i></div>
+        <h3>${titles[type]}</h3>
+        <p>${msgs[type]}</p>
+        ${type === 'key' ? `<a class="state-link" href="https://console.cloud.google.com" target="_blank"><i class="ti ti-external-link"></i>Google Cloud Console</a>` : ''}
+      </div>
+    </div>`;
+      }
+
+      /* ══════════════════════════════════════════
+   GRID EVENTS (delegation)
+══════════════════════════════════════════ */
+      document
+        .getElementById('gridContainer')
+        .addEventListener('click', (e) => {
+          // Like button
+          const lb = e.target.closest('.like-btn');
+          if (lb) {
+            e.stopPropagation();
+            const id = lb.dataset.lid;
+            if (liked.includes(id)) {
+              liked = liked.filter((x) => x !== id);
+              lb.classList.remove('liked');
+              lb.setAttribute('aria-label', 'Curtir');
+              if (showLiked)
+                renderGrid(
+                  allVideos.filter((v) => liked.includes(v.id)),
+                  'Curtidos',
+                );
+            } else {
+              liked.push(id);
+              lb.classList.add('liked');
+              lb.setAttribute('aria-label', 'Remover curtida');
+            }
+            localStorage.setItem(LIKED_STORAGE, JSON.stringify(liked));
+            updateLikedBadge();
+            return;
+          }
+
+          // Card click — open video
+          const card = e.target.closest('.card');
+          if (card) openModal(card.dataset.id, card.dataset.title);
+        });
+
+      // Keyboard support for cards
+      document
+        .getElementById('gridContainer')
+        .addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            const card = e.target.closest('.card');
+            if (card) {
+              e.preventDefault();
+              openModal(card.dataset.id, card.dataset.title);
+            }
+          }
+        });
+
+      /* ══════════════════════════════════════════
+   MODAL
+══════════════════════════════════════════ */
+      function openModal(id, rawTitle) {
+        const title = rawTitle
+          .replace(/&amp;/g, '&')
+          .replace(/&#39;/g, "'")
+          .replace(/&lt;/g, '<')
+          .replace(/&gt;/g, '>')
+          .replace(/&quot;/g, '"');
+        document.getElementById('modalVideo').innerHTML =
+          `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1"
+             allowfullscreen allow="autoplay; encrypted-media"></iframe>`;
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalOverlay').classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        document.getElementById('modalOverlay').classList.remove('open');
+        document.getElementById('modalVideo').innerHTML = '';
+        document.body.style.overflow = '';
+      }
+
+      document
+        .getElementById('modalClose')
+        .addEventListener('click', closeModal);
+      document.getElementById('modalOverlay').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('modalOverlay')) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      /* ══════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════ */
+      let toastTimer;
+      function showToast(msg, type = 'success') {
+        const el = document.getElementById('toast');
+        const icon = document.getElementById('toastIcon');
+        const msgEl = document.getElementById('toastMsg');
+        icon.className =
+          type === 'success' ? 'ti ti-check' : 'ti ti-alert-circle';
+        el.className = `toast ${type}`;
+        msgEl.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      /* ══════════════════════════════════════════
+   SCROLL TOP
+══════════════════════════════════════════ */
+      window.addEventListener(
+        'scroll',
+        () => {
+          document
+            .getElementById('scrollTop')
+            .classList.toggle('visible', window.scrollY > 500);
+        },
+        { passive: true },
+      );
+      document.getElementById('scrollTop').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      /* ══════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════ */
+      function esc(s) {
+        return (s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* ══════════════════════════════════════════
+   INIT
+══════════════════════════════════════════ */
+      if (apiKey) {
+        loadVideos('shorts trending', 'Em alta');
+      } else {
+        showState('key', 'Em alta');
+      }
+    </script>
+  </body>
+</html>
